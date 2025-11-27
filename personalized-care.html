@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personalized Care Plans | NEURO CARE</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Reuse your main styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            background-color: #f5f7fa;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background-color: #1c3545;
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+        
+        .back-btn {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            margin-top: 10px;
+            display: inline-block;
+        }
+        
+        main {
+            padding: 60px 0;
+        }
+        
+        .symptom-checker {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            padding: 40px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            color: #2a7fba;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .intro-text {
+            margin-bottom: 30px;
+            padding: 15px;
+            background-color: #f0f8ff;
+            border-left: 4px solid #2a7fba;
+        }
+        
+        .question {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .question h2 {
+            margin-bottom: 15px;
+            color: #1c3545;
+        }
+        
+        .options {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .option-btn {
+            padding: 10px 20px;
+            background-color: #e1f0fa;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .option-btn:hover {
+            background-color: #2a7fba;
+            color: white;
+        }
+        
+        .progress-bar {
+            height: 6px;
+            background-color: #e1f0fa;
+            border-radius: 3px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background-color: #2a7fba;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        
+        footer {
+            background-color: #1c3545;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 60px;
+        }
+        
+        @media (max-width: 768px) {
+            .options {
+                flex-direction: column;
+            }
+            
+            .option-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="index.html" class="logo">NEURO CARE</a>
+            <a href="index.html#service" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Services</a>
+        </div>
+    </header>
+    
+    <main>
+        <div class="container">
+            <div class="symptom-checker">
+                <h1>GBS Symptom Checker</h1>
+                
+                <div class="intro-text">
+                    <p>Answer a few questions about your symptoms to help determine if they may be related to Guillain-Barré Syndrome. This is not a diagnosis but can help you decide if you should seek medical attention.</p>
+                </div>
+                
+                <div class="progress-bar">
+                    <div class="progress" id="progress"></div>
+                </div>
+                
+                <div class="question" id="current-question">
+                    <h2>Let's start with the most important question: Are you experiencing weakness or tingling in your hands, feet, or limbs?</h2>
+                    <div class="options">
+                        <button class="option-btn" data-value="yes">Yes</button>
+                        <button class="option-btn" data-value="no">No</button>
+                        <button class="option-btn" data-value="unsure">Not sure</button>
+                    </div>
+                </div>
+                
+                <div id="result" style="display: none;">
+                    <!-- Results will be shown here -->
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 NEURO CARE. All rights reserved.</p>
+        </div>
+    </footer>
+    
+    <script>
+        // This would be replaced with your actual symptom checker logic
+        document.querySelectorAll('.option-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Update progress bar
+                document.getElementById('progress').style.width = '50%';
+                
+                // Change question (this is simplified - you'd have a full questionnaire flow)
+                document.getElementById('current-question').innerHTML = `
+                    <h2>How rapidly did your symptoms develop?</h2>
+                    <div class="options">
+                        <button class="option-btn" data-value="hours">Within hours</button>
+                        <button class="option-btn" data-value="days">Over a few days</button>
+                        <button class="option-btn" data-value="weeks">Over weeks</button>
+                    </div>
+                `;
+                
+                // Add event listeners to new buttons
+                document.querySelectorAll('.option-btn').forEach(newBtn => {
+                    newBtn.addEventListener('click', function() {
+                        // Show result
+                        document.getElementById('current-question').style.display = 'none';
+                        document.getElementById('result').style.display = 'block';
+                        document.getElementById('progress').style.width = '100%';
+                        
+                        document.getElementById('result').innerHTML = `
+                            <h2>Assessment Complete</h2>
+                            <p>Based on your responses, we recommend:</p>
+                            <div style="background-color: #f0f8ff; padding: 20px; border-left: 4px solid #2a7fba; margin-top: 20px;">
+                                <p><strong>Consult a healthcare professional</strong> for a proper evaluation. While this tool can help assess symptoms, only a qualified medical professional can diagnose Guillain-Barré Syndrome.</p>
+                                <button onclick="window.location.href='index.html#contact'" style="margin-top: 15px; padding: 10px 20px; background-color: #2a7fba; color: white; border: none; border-radius: 5px; cursor: pointer;">Schedule an Appointment</button>
+                            </div>
+                        `;
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
